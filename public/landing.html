@@ -3,69 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Segment SGMNT | Audio handoffs for radio</title>
-<meta name="description" content="A private workspace where radio contributors upload recordings and producers listen, choose, and download the takes they need.">
+<title>SGMNT | Audio handoffs for radio</title>
+<meta name="description" content="A private space for radio creators and producers to send, preview, and download recordings.">
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/landing.css">
 <script src="/landing.js" defer></script>
 </head>
 <body>
-<div class="landing-shell">
 <header class="site-header wrap">
-  <a href="/" aria-label="Segment SGMNT home"><img class="wordmark" src="/logo.svg" alt="SGMNT"></a>
-  <nav aria-label="Main navigation"><a class="nav-link" href="#handoff">The handoff</a><a class="nav-link" href="#workflow">How it works</a></nav>
-  <a class="cta small" href="/workspace">Open workspace</a>
+  <a href="/" aria-label="SGMNT home"><img class="wordmark" src="/icon.svg" alt="SGMNT"></a>
+  <nav aria-label="Main navigation"><a href="#handoff">How it works</a><a class="button" href="/workspace">Open workspace</a></nav>
 </header>
 <main>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">Audio handoffs for radio</p>
-      <h1>Your segment is ready. Where is the file?</h1>
-      <p>You recorded the piece. Your producer is building the show. SGMNT gives you one private place to hand off the audio, so your producer can find it, hear it, and get it into the edit.</p>
-      <a class="cta" href="/workspace">Open your workspace</a>
-    </div>
-    <div class="studio-gallery" aria-label="From the studio to the producer">
-      <figure class="gallery-main"><img src="/studio.svg" alt="Radio producer at a broadcast console"></figure>
-      <figure class="gallery-tile tile-mic" role="img" aria-label="Broadcast microphone"></figure>
-      <figure class="gallery-tile tile-mix" role="img" aria-label="Hands adjusting a mixing board"></figure>
-      <figure class="gallery-tile tile-wave" role="img" aria-label="Audio waveform on a studio monitor"></figure>
-      <div class="illustration">
-        <p class="example-label">Shared recording</p>
-        <h2>Friday segment, take two.wav</h2>
-        <div class="wave" aria-hidden="true"></div>
-        <a class="demo-listen" href="/workspace"><img src="/icon.svg" alt=""> Listen in the workspace</a>
-      </div>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <p class="eyebrow">The radio audio handoff</p>
+    <h1 id="hero-title">Send the take.<br><em>Hear it here.</em></h1>
+    <p class="intro">A private workspace for radio creators and the producers who turn their recordings into segments.</p>
+    <a class="button primary" href="/workspace">Open workspace</a>
+    <div class="artwork">
+      <figure class="studio-frame">
+        <img src="/broadcast.svg" alt="A broadcast microphone suspended above a mixing desk in violet light" fetchpriority="high">
+      </figure>
+      <img class="art-mark" src="/icon-white.svg" alt="">
+      <figure class="detail detail-mix" role="img" aria-label="Producer working at a mixing console"></figure>
+      <figure class="detail detail-wave" role="img" aria-label="Audio waveform on a studio monitor"></figure>
+      <a class="listen" href="/workspace">
+        <span class="play-mark" aria-hidden="true"></span>
+        <span><strong>Friday segment.wav</strong><small>Listen in the workspace</small></span>
+      </a>
     </div>
   </section>
-  <section id="handoff" class="problem band">
-    <div class="wrap two-col">
+  <section id="handoff" class="handoff wrap">
+    <div>
+      <p class="eyebrow">From recording to edit</p>
       <h2>“Can you send that take again?”</h2>
-      <div><p>The first take is in a text. The second is in an email thread. The producer has the rundown open and still has to figure out which file belongs in Friday’s show.</p>
-      <p>In SGMNT, you can put both takes in one folder and share it privately. Your producer can listen before downloading and come back to the same place when it is time to edit.</p></div>
+      <p>One take is in a text. Another is in an email. Your producer has a show to finish and still has to find the right file.</p>
     </div>
-  </section>
-  <section id="workflow" class="workflow wrap">
-    <h2>From your mic to their edit.</h2>
-    <div class="two-col">
-      <article class="role"><h3>If you make radio content</h3><p>Upload your commentary, interview, or recurring feature. Organize recordings by show or air date. Share one file or give your producer access to the whole folder.</p></article>
-      <article class="role"><h3>If you produce radio segments</h3><p>Sign in to see what was shared with you. Play the takes in your browser, pick the one that fits the show, and download the original to your computer.</p></article>
+    <div class="roles">
+      <article><h3>For radio creators</h3><p>Upload your recordings, group takes by show or air date, and share a file or folder privately.</p></article>
+      <article><h3>For radio producers</h3><p>Open the shared audio, press Play on any take, then download the original recording for your edit.</p></article>
     </div>
   </section>
   <section class="formats wrap" aria-labelledby="formats-title">
-    <div><h2 id="formats-title">Bring the audio you already record.</h2><p>Send the original file from your recorder or editing software.</p></div>
-    <ul class="format-list">
-      <li><strong>.mp3</strong><span>Compact audio for everyday handoffs</span></li>
-      <li><strong>.wav</strong><span>Uncompressed audio ready for editing</span></li>
-      <li><strong>.m4a</strong><span>A common format for phone recordings</span></li>
-      <li><strong>.flac</strong><span>Lossless audio in a smaller file</span></li>
-    </ul>
-  </section>
-  <section class="closing wrap">
-    <div><h2>Give your producer one place to look.</h2><p>Start with the segment you are sending next.</p></div>
-    <a class="cta" href="/workspace">Open your workspace</a>
+    <h2 id="formats-title">Audio formats</h2>
+    <ul><li>.mp3</li><li>.wav</li><li>.m4a</li><li>.flac</li></ul>
   </section>
 </main>
-<footer class="site-footer wrap"><a href="/" aria-label="Segment SGMNT home"><img class="wordmark" src="/logo.svg" alt="SGMNT"></a></footer>
-</div>
+<footer class="wrap site-footer"><a href="/" aria-label="SGMNT home"><img class="wordmark" src="/icon.svg" alt="SGMNT"></a><a class="button" href="/workspace">Open workspace</a></footer>
 </body>
 </html>

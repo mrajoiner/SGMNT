@@ -76,3 +76,4 @@ main{max-width:none;margin:0;padding:0}
 .player{margin:0 1rem .7rem}
 @media(max-width:920px){.overview{grid-template-columns:1fr}.storage{min-height:0}.top nav{margin:0}}
 @media(max-width:650px){.shell{border-radius:22px}.columns{grid-template-columns:1fr}.folder-section{order:-1}.summary{gap:.4rem}.stat{padding:.6rem;gap:.4rem;min-height:102px}.stat-mark{width:1.8rem}.top{gap:.5rem}.top nav{order:4}.top .view{padding:.4rem .6rem}}
+.top .logo{width:34px;height:39px;object-fit:contain}

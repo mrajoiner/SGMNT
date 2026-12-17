@@ -1,6 +1,6 @@
 import { assets } from './assets.mjs';
 
-const types = {mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',aac:'audio/aac',ogg:'audio/ogg',flac:'audio/flac',aiff:'audio/aiff',aif:'audio/aiff',opus:'audio/ogg'};
+const types = {mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',flac:'audio/flac'};
 const limit = 40 * 1024 * 1024;
 const headers = {'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin'};
 const json = (value, status=200) => Response.json(value,{status,headers});
@@ -52,7 +52,7 @@ async function api(request, env, url) {
     const mime = Object.hasOwn(types,ext) && types[ext];
     const size = Number(request.headers.get('Content-Length'));
     const folder = url.searchParams.get('folder') || null;
-    if (!name || name.length > 220 || !mime) return error('Choose an MP3, WAV, M4A, AAC, OGG, OPUS, FLAC, or AIFF.');
+    if (!name || name.length > 220 || !mime) return error('Choose an MP3, WAV, M4A, or FLAC file.');
     if (!Number.isSafeInteger(size) || size < 1 || size > limit) return error('Choose an audio file of up to 40 MB.',413);
     if (folder && !await own('folders',folder)) return error('Folder unavailable.',404);
     const id = crypto.randomUUID();

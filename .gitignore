@@ -1,0 +1,4 @@
+dist/
+.sgmnt-data/
+.openai-local/
+node_modules/

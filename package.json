@@ -1,0 +1,1 @@
+{"name":"segment-sgmnt","private":true,"type":"module","scripts":{"build":"node build.mjs","start":"node local.mjs"},"engines":{"node":">=24"}}

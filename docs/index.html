@@ -79,6 +79,33 @@ h2,.handoff h2{font-family:"Gloock",Georgia,serif;font-weight:400}
 .recording-player audio{max-width:100%}
 .recording-player span{font-weight:650}
 @media(max-width:600px){.recording-list li{grid-template-columns:42px minmax(0,1fr) max-content;row-gap:.15rem}.file-art{width:42px;grid-row:span 2}.file-meta{display:none}.file-format{grid-column:2}.recording-list button{grid-column:3;grid-row:1 / span 2;align-self:center;min-width:68px;padding:.35rem .6rem}}
+
+/* Layered waveform dividers between landing sections. */
+.site-header{border-bottom:0}
+:where(.handoff,.recordings,.formats,#workspace-preview,.site-footer){
+  --wave-width:clamp(155px,30vw,300px);
+  --wave-height:clamp(35px,6vw,62px);
+  --wave-gap:clamp(52px,8vw,86px);
+  position:relative;
+  border:0;
+}
+:where(.handoff,.recordings,.formats,#workspace-preview,.site-footer)::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:var(--wave-width);
+  height:var(--wave-height);
+  transform:translateX(-50%);
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20320%2090%22%3E%0A%3Cpath%20fill%3D%22%236e39ce%22%20opacity%3D%22.84%22%20d%3D%22M2%2045Q16%2038%2030%2045T57%2045Q69%2043%2078%2035Q87%2028%2097%2045Q106%2064%20116%2045Q127%2024%20137%2039Q144%2045%20150%2034L164%204L179%2045Q188%2059%20199%2043Q212%2026%20224%2045Q236%2062%20247%2045Q259%2034%20271%2045Q283%2051%20293%2043T318%2045Q304%2048%20295%2049Q286%2057%20275%2048Q263%2040%20248%2053Q235%2065%20224%2049Q213%2034%20201%2053Q190%2072%20179%2048L164%2086L149%2052Q142%2044%20134%2056Q124%2069%20115%2049Q108%2035%2098%2051Q87%2068%2077%2051Q64%2034%2057%2047T30%2047Q16%2052%202%2045Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23477bea%22%20opacity%3D%22.6%22%20d%3D%22M2%2045Q17%2041%2029%2045T55%2044Q69%2053%2081%2042Q94%2032%20107%2046Q117%2055%20127%2046Q137%2033%20148%2046Q157%2057%20168%2042L182%2015L196%2046Q203%2054%20211%2045Q225%2030%20237%2044Q250%2062%20260%2045Q272%2030%20284%2045Q294%2050%20301%2044L318%2045L303%2048Q292%2056%20283%2049Q272%2042%20260%2052Q247%2063%20236%2049Q224%2038%20211%2050Q203%2058%20196%2050L182%2077L167%2049Q157%2038%20148%2051Q137%2062%20126%2049Q118%2038%20107%2051Q96%2060%2084%2049Q71%2042%2056%2049T28%2046Q14%2049%202%2045Z%22%2F%3E%0A%3Cpath%20fill%3D%22%238d4cf1%22%20opacity%3D%22.62%22%20d%3D%22M2%2045Q12%2042%2023%2045Q36%2052%2047%2041Q57%2030%2069%2044Q80%2052%2091%2043Q101%2036%20110%2043Q123%2048%20131%2034L143%2020L155%2045Q163%2054%20172%2045Q181%2032%20188%2045L202%2026L214%2045Q225%2054%20239%2044Q253%2035%20265%2045Q280%2047%20293%2043L318%2045L294%2048Q279%2052%20266%2051Q253%2041%20240%2052Q227%2058%20215%2049L202%2068L188%2049Q181%2061%20172%2050Q163%2039%20154%2051L143%2070L131%2054Q121%2048%20110%2052Q101%2057%2090%2050Q79%2043%2069%2052Q57%2061%2047%2050Q36%2040%2023%2047Q10%2050%202%2045Z%22%2F%3E%0A%3Cpath%20stroke%3D%22%236044db%22%20opacity%3D%22.65%22%20stroke-width%3D%221.05%22%20d%3D%22M4%2045h312%22%2F%3E%0A%3C%2Fsvg%3E");
+  pointer-events:none;
+}
+.handoff,.recordings,.formats,#workspace-preview,.site-footer{padding-top:var(--wave-gap)}
+.handoff{border-top:0;margin-top:clamp(1.4rem,4vw,3.5rem)}
+.recordings{border-top:0}
+.formats{border-block:0}
+.formats,.site-footer{--wave-width:clamp(145px,24vw,244px)}
+#workspace-preview{margin-top:clamp(1.2rem,3vw,2.4rem)}
 </style>
 
 </head>

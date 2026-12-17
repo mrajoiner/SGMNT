@@ -166,9 +166,9 @@ byId('new-folder').onclick = ()=>{
   });
 };
 byId('upload').onclick = ()=>{
-  const file = input('file',{accept:'.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.aiff,.aif'});
+  const file = input('file',{accept:'.mp3,.wav,.m4a,.flac'});
   const select = destinations(folder);
-  openDialog('Upload audio','Choose a recording up to 40 MB.','Upload audio',[field('Audio file',file),field('Destination folder',select)],async()=>{
+  openDialog('Upload audio','Choose an MP3, WAV, M4A, or FLAC recording up to 40 MB.','Upload audio',[field('Audio file',file),field('Destination folder',select)],async()=>{
     const recording = file.files[0];
     if (recording.size > 40*1024*1024) throw new Error('Choose an audio file of up to 40 MB.');
     ui['dialog-status'].textContent = 'Uploading recording…';

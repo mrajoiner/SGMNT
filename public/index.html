@@ -9,29 +9,39 @@
 <script type="module" src="/app.js"></script>
 </head>
 <body>
+<div class="shell">
 <header class="top">
   <a href="/" aria-label="Segment SGMNT home"><img class="logo" src="/logo.svg" alt="SGMNT"></a>
+  <nav aria-label="Audio views"><button id="mine" class="view" aria-pressed="true">My library</button><button id="incoming" class="view" aria-pressed="false">Shared with me</button></nav>
+  <button id="upload">Upload audio</button>
   <div id="account" hidden><span id="email"></span> <a href="/signout-with-chatgpt?return_to=%2F">Sign out</a></div>
 </header>
 <main>
-  <section class="hero">
-    <div><p class="kicker">SEGMENT SGMNT</p><h1>Your audio workspace.</h1><p>Get your next radio segment from recording to producer.</p></div>
-    <div class="art" aria-hidden="true"><img src="/icon.svg" alt=""></div>
-  </section>
   <p id="status" role="status" aria-live="polite">Loading workspace…</p>
   <section id="guest" class="panel" hidden><h2>Open your workspace</h2><p id="guest-copy">Sign in or create a ChatGPT account to upload audio and open files shared with you.</p><a id="site-signin" class="button" href="/signin-with-chatgpt?return_to=%2F" target="_top">Continue with ChatGPT</a><div class="actions" id="local-auth" hidden><button id="signup">Create account</button><button class="secondary" id="signin">Sign in</button></div></section>
   <section id="workspace" hidden>
-    <div class="toolbar">
-      <nav aria-label="Audio views"><button id="mine" class="view" aria-pressed="true">My library</button><button id="incoming" class="view" aria-pressed="false">Shared with me</button></nav>
-      <div class="actions" id="owner-actions"><button class="secondary" id="new-folder">New folder</button><button id="upload">Upload audio</button></div>
-    </div>
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="storage panel">
+        <div class="meter" id="meter"><div><strong id="filed-percent">0%</strong><span>Filed in folders</span></div></div>
+        <div><h2>Audio storage</h2><p class="storage-size" id="stored-size">0 MB</p><p class="muted">Uploaded audio</p><p class="muted" id="unfiled-count"></p></div>
+      </div>
+      <div class="overview-content">
+        <h1 id="overview-title">Audio overview</h1>
+        <div class="summary">
+          <button class="stat" id="stat-library"><span class="stat-mark violet" aria-hidden="true">♫</span><strong id="total-tracks">0</strong><span>My recordings</span></button>
+          <button class="stat" id="stat-folders"><span class="stat-mark blue" aria-hidden="true">▰</span><strong id="total-folders">0</strong><span>My folders</span></button>
+          <button class="stat" id="stat-shared"><span class="stat-mark teal" aria-hidden="true">↓</span><strong id="total-shared">0</strong><span>Shared with me</span></button>
+        </div>
+      </div>
+    </section>
     <div class="columns">
-      <aside class="panel"><h2>Folders</h2><div id="folders"></div></aside>
-      <section class="panel tracks"><div class="track-top"><h2 id="list-title">All audio</h2><label class="search"><span>Search audio</span><input type="search" id="search" placeholder="Search file names"></label></div><div id="tracks"></div></section>
+      <section class="file-section"><h2 id="list-title">All audio</h2><div class="panel tracks"><div class="track-top"><label class="search"><span>Search audio</span><input type="search" id="search" placeholder="Search file names"></label></div><div id="tracks"></div></div></section>
+      <aside class="folder-section" id="folder-section"><div class="folder-heading"><h2>Folders</h2><div id="owner-actions"><button class="secondary" id="new-folder">New folder</button></div></div><div class="panel"><div id="folders"></div></div></aside>
     </div>
     <section id="player" class="player" hidden><div><strong>Now playing</strong><p id="playing"></p></div><audio id="audio" controls preload="metadata"></audio><button id="close-player" class="secondary">Close player</button></section>
   </section>
 </main>
+</div>
 <dialog id="dialog"><form id="dialog-form"><h2 id="dialog-title"></h2><p id="dialog-copy"></p><div id="fields"></div><p id="dialog-status" role="status"></p><div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button id="confirm">Save</button></div></form></dialog>
 </body>
 </html>

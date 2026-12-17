@@ -92,6 +92,18 @@ function render() {
   ui.mine.setAttribute('aria-pressed',String(mine));
   ui.incoming.setAttribute('aria-pressed',String(!mine));
   ui['owner-actions'].hidden = !mine;
+  byId('upload').hidden = !mine;
+  const ownedTracks = library.tracks.filter(item=>item.mine);
+  const filed = ownedTracks.filter(item=>item.folder).length;
+  const percent = ownedTracks.length ? Math.round(filed / ownedTracks.length * 100) : 0;
+  byId('filed-percent').textContent = percent+'%';
+  byId('meter').style.setProperty('--filled',percent+'%');
+  const bytes = ownedTracks.reduce((total,item)=>total+item.size,0);
+  byId('stored-size').textContent = bytes < 1048576 ? (bytes/1024).toFixed(bytes ? 1 : 0)+' KB' : (bytes/1048576).toFixed(2)+' MB';
+  byId('unfiled-count').textContent = (ownedTracks.length-filed)+' unfiled';
+  byId('total-tracks').textContent = ownedTracks.length;
+  byId('total-folders').textContent = library.folders.filter(item=>item.mine).length;
+  byId('total-shared').textContent = library.tracks.filter(item=>!item.mine).length;
   const current = folders.find(item=>item.id===folder);
   folder = current?.id || null;
   ui['list-title'].textContent = current?.name || (mine ? 'All audio' : 'Shared audio');
@@ -135,6 +147,9 @@ async function refresh() {
 ui.mine.onclick = ()=>{mine=true;folder=null;render();};
 ui.incoming.onclick = ()=>{mine=false;folder=null;render();};
 ui.search.oninput = render;
+byId('stat-library').onclick = ()=>{ui.mine.click();ui['list-title'].scrollIntoView({block:'nearest'});};
+byId('stat-shared').onclick = ()=>{ui.incoming.click();ui['list-title'].scrollIntoView({block:'nearest'});};
+byId('stat-folders').onclick = ()=>{ui.mine.click();byId('folder-section').scrollIntoView({block:'nearest'});};
 byId('close-player').onclick = ()=>{
   ui.audio.pause();
   ui.audio.removeAttribute('src');

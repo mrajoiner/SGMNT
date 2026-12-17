@@ -6,19 +6,20 @@
 <title>SGMNT | Audio handoffs for radio</title>
 <meta name="description" content="A private space for radio creators and producers to send, preview, and download recordings.">
 <link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&amp;family=Outfit:wght@900&amp;family=Work+Sans:wght@400;500;600;700;800&amp;display=swap">
 <link rel="stylesheet" href="/landing.css">
 <script src="/landing.js" defer></script>
 </head>
 <body>
 <header class="site-header wrap">
   <a href="/" aria-label="SGMNT home"><img class="wordmark" src="/icon.svg" alt="SGMNT"></a>
-  <nav aria-label="Main navigation"><a href="#handoff">How it works</a><a class="button" href="/workspace">Open workspace</a></nav>
+  <nav aria-label="Main navigation"><a href="#recordings">Hear the demo</a><a class="button" href="/workspace">Open workspace</a></nav>
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="eyebrow">The radio audio handoff</p>
-    <h1 id="hero-title">Send the take.<br><em>Hear it here.</em></h1>
-    <p class="intro">A private workspace for radio creators and the producers who turn their recordings into segments.</p>
+    <p class="eyebrow">One workspace for radio audio</p>
+    <h1 id="hero-title">Send the take.<br><em>Get it on air.</em></h1>
+    <p class="intro">Give your producer one place to find every take, listen before downloading, and grab the original for the edit.</p>
     <a class="button primary" href="/workspace">Open workspace</a>
     <div class="artwork">
       <figure class="studio-frame">
@@ -27,22 +28,36 @@
       <img class="art-mark" src="/icon-white.svg" alt="">
       <figure class="detail detail-mix" role="img" aria-label="Producer working at a mixing console"></figure>
       <figure class="detail detail-wave" role="img" aria-label="Audio waveform on a studio monitor"></figure>
-      <a class="listen" href="/workspace">
+      <a class="listen" href="#recordings">
         <span class="play-mark" aria-hidden="true"></span>
-        <span><strong>Friday segment.wav</strong><small>Listen in the workspace</small></span>
+        <span><strong>Studio tone.wav</strong><small>Hear a sample recording</small></span>
       </a>
     </div>
   </section>
   <section id="handoff" class="handoff wrap">
     <div>
       <p class="eyebrow">From recording to edit</p>
-      <h2>“Can you send that take again?”</h2>
-      <p>One take is in a text. Another is in an email. Your producer has a show to finish and still has to find the right file.</p>
+      <h2>The file is right where you left it.</h2>
+      <p>The good take should be easier to find than the email it came in. Give each show a folder so both sides know where to look, even when the edit starts tomorrow.</p>
     </div>
     <div class="roles">
-      <article><h3>For radio creators</h3><p>Upload your recordings, group takes by show or air date, and share a file or folder privately.</p></article>
-      <article><h3>For radio producers</h3><p>Open the shared audio, press Play on any take, then download the original recording for your edit.</p></article>
+      <article><h3>For radio creators</h3><p>Drop your takes into a folder and share it once. When you add another recording, your producer already knows where to find it.</p></article>
+      <article><h3>For radio producers</h3><p>Hear the take before you pull it into your edit. Once you hear the right one, download the original and get back to making the show.</p></article>
     </div>
+  </section>
+  <section class="recordings wrap" id="recordings" aria-labelledby="recordings-title">
+    <div class="recordings-heading">
+      <p class="eyebrow">Inside a shared folder</p>
+      <h2 id="recordings-title">Hear it before you download it.</h2>
+      <p>Press Play on a sample to see how your producer can audition a take right from the file list.</p>
+    </div>
+    <ul class="recording-list">
+      <li><span class="file-art file-art-mic" aria-hidden="true"></span><strong>Studio tone.wav</strong><span class="file-meta">Sample recording</span><span class="file-format">WAV · 0:04</span><button type="button" data-track="studio" aria-label="Play Studio tone">Play</button></li>
+      <li><span class="file-art file-art-mix" aria-hidden="true"></span><strong>Left channel check.wav</strong><span class="file-meta">Sample recording</span><span class="file-format">WAV · 0:02</span><button type="button" data-track="left" aria-label="Play Left channel check">Play</button></li>
+      <li><span class="file-art file-art-wave" aria-hidden="true"></span><strong>Right channel check.wav</strong><span class="file-meta">Sample recording</span><span class="file-format">WAV · 0:02</span><button type="button" data-track="right" aria-label="Play Right channel check">Play</button></li>
+    </ul>
+    <div class="recording-player" hidden><span id="playing-title" aria-live="polite"></span><audio controls aria-label="Sample recording player" preload="none"></audio></div>
+    <p id="preview-status" role="status"></p>
   </section>
   <section class="formats wrap" aria-labelledby="formats-title">
     <h2 id="formats-title">Audio formats</h2>

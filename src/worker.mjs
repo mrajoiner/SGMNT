@@ -117,6 +117,6 @@ export default {
     }
     if (!Object.hasOwn(assets,url.pathname)) return error('Page unavailable.',404);
     const [body,type] = assets[url.pathname];
-    return new Response(body,{headers:{...headers,'Content-Type':type,'Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
+    return new Response(body,{headers:{...headers,'Content-Type':type,'Content-Security-Policy':"default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; media-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self'"}});
   }
 };

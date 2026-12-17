@@ -62,7 +62,7 @@ h1 em{font-style:normal}
 h2,.handoff h2{font-family:"Gloock",Georgia,serif;font-weight:400}
 .recordings{padding-block:clamp(2rem,6vw,4rem);border-top:1px solid var(--line)}
 .recordings-heading{max-width:620px;margin-bottom:1.5rem}
-.recordings h2{font-size:clamp(1.9rem,4.8vw,3.35rem);line-height:1.06;letter-spacing:-.035em;margin-bottom:.75rem}
+.recordings h2,.demo-heading h2{font-size:clamp(1.9rem,4.8vw,3.35rem);line-height:1.06;letter-spacing:-.035em;margin-bottom:.75rem}
 .recordings-heading>p:last-child{color:var(--muted)}
 .recording-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .recording-list li{display:grid;grid-template-columns:58px minmax(130px,1fr) max-content max-content max-content;align-items:center;gap:clamp(.55rem,2.2vw,1.8rem);padding:.9rem .15rem;border-bottom:1px solid var(--line)}
@@ -161,6 +161,18 @@ h2,.handoff h2{font-family:"Gloock",Georgia,serif;font-weight:400}
 @media(prefers-reduced-motion:no-preference){
   .studio-frame img{scale:1.18;translate:0 calc(var(--parallax, 0) * clamp(12px,3vw,48px))}
 }
+
+.hero-copy{display:block}
+.hero h1{width:100%;max-width:none;font-size:clamp(2.35rem,7.1vw,9rem);text-wrap:balance}
+.hero-aside{width:100%;max-width:none;margin-top:.55em;font-size:clamp(1.15rem,3.15vw,3.8rem);text-wrap:balance}
+.hero-support{margin-top:clamp(1.45rem,3.5vw,3.75rem)}
+.demo-heading{max-width:620px}
+@media(min-width:781px){
+  #workspace-preview .demo-heading{width:calc((100% - clamp(1.5rem,4vw,3.25rem)) / 1.55)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy h1{translate:0 calc(var(--parallax,0) * -7px)}
+}
 </style>
 
 </head>
@@ -173,7 +185,7 @@ h2,.handoff h2{font-family:"Gloock",Georgia,serif;font-weight:400}
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">Get that radio segment on air. <span class="hero-aside"><em>Quickly</em>, because the clock is ticking and we do not have all day!</span></h1>
-      <div>
+      <div class="hero-support">
         <p class="intro">Listen, your producer should not have to search emails, texts and God knows what else to find your latest submission. Give them one place to see every segment, hear it before downloading, and grab the original for the edit. Done and done.</p>
         <a class="button primary" href="#workspace-preview">Try the demo</a>
       </div>
@@ -220,7 +232,7 @@ h2,.handoff h2{font-family:"Gloock",Georgia,serif;font-weight:400}
       </div>
     </div>
   </section>
-<section class="wrap" id="workspace-preview"><h2>Do not take my word for it. Try it.</h2><p>Upload your own audio and press Play. Your demo uploads stay right here in this tab.</p><iframe title="Interactive SGMNT workspace preview" loading="lazy" sandbox="allow-scripts allow-downloads allow-same-origin" style="width:100%;height:710px;border:1px solid #e8e2ee;border-radius:16px;background:#faf9fc" srcdoc="&lt;!doctype html&gt;
+<section class="wrap" id="workspace-preview" aria-labelledby="workspace-preview-title"><div class="demo-heading"><h2 id="workspace-preview-title">Don’t take my word for it. Try it.</h2><p>Upload your own audio and press Play. Your demo uploads stay right here in this tab.</p></div><iframe title="Interactive SGMNT workspace preview" loading="lazy" sandbox="allow-scripts allow-downloads allow-same-origin" style="width:100%;height:710px;border:1px solid #e8e2ee;border-radius:16px;background:#faf9fc" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -653,7 +665,7 @@ for (const button of buttons) {
 <script>
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const scenes = document.querySelectorAll('.artwork, .radio-art');
+  const scenes = document.querySelectorAll('.hero-copy, .artwork, .radio-art');
   let frame = null;
 
   function update() {

@@ -100,7 +100,7 @@ async function api(request, env, url) {
     if (env.LOCAL_ACCOUNTS) {
       const token = crypto.randomUUID()+crypto.randomUUID();
       await db('INSERT INTO invitations VALUES(?,?,?,?,?)',token,body.kind,body.id,recipient,Date.now()+7*86400000).run();
-      return json({invite:'/#invite='+token});
+      return json({invite:'/workspace#invite='+token});
     }
     await db('INSERT OR IGNORE INTO shares VALUES(?,?,?)',body.kind,body.id,recipient).run();
     return json({ok:true});

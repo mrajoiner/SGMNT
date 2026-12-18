@@ -276,13 +276,62 @@ body{background:linear-gradient(115deg,#943bd80c,transparent 46%,#38b2f718) fixe
  .detail,.radio-art img{transition:scale .3s}
  .orbit:hover .detail,.radio-art:hover img{scale:1.05}
 }
+
+.mobile-menu{display:none}
+@media(max-width:1366px){
+ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body{--reading:clamp(1.2rem,1.04rem + .55vw,1.375rem);font-size:var(--reading);line-height:1.55}
+ .site-header.wrap{flex-wrap:wrap;gap:0;padding-block:1rem}
+ .site-header .wordmark{width:clamp(7.6rem,22vw,12rem)}
+ .site-header nav{display:contents}
+ .site-header nav>a.button{display:none}
+ .mobile-menu{display:block;margin-left:auto}
+ .mobile-menu[open]{width:100%}
+ .site-header.wrap{position:relative}
+ .site-header:has(details[open])>a{position:absolute;top:1rem;left:0;max-width:48%}
+ .site-header .wordmark{max-width:100%}
+ .mobile-menu summary{min-height:3rem}
+ .mobile-menu summary{margin-left:auto;width:fit-content;cursor:pointer;color:var(--deep);background:white;border:1px solid #b6baf1;border-radius:2rem;font:700 1.125rem/1.5 system-ui;padding:.6rem 1.15rem}
+ .mobile-menu div{display:grid;gap:.35rem;margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:1.25rem;background:white}
+ .mobile-menu a{display:block;text-align:center;padding:.7rem;font-weight:700;text-decoration:none;color:var(--deep)}
+ .mobile-menu .primary{color:white}
+ .hero #hero-title{font-size:clamp(2.65rem,9.2vw,6rem);line-height:1.04}
+ #hero-title .hero-aside{font-size:clamp(1.4rem,3.7vw,2.5rem);line-height:1.22}
+ .hero .intro,.section-heading p,.roles article p,.recordings-copy p{font-size:var(--reading);line-height:1.58;max-width:50ch;margin-inline:auto}
+ .section-heading h2{font-size:clamp(2.1rem,6.1vw,4.5rem);line-height:1.09;text-wrap:balance}
+ .roles article h3{font-size:clamp(1.55rem,3.4vw,2.25rem);line-height:1.18}
+ .button,.recording-list button,.formats li,.site-footer a,.listen strong{font-size:1.1rem;line-height:1.35}
+ .button,.recording-list button{min-height:48px}
+ .file-format,.file-meta,.listen small,.sample-credit,.eyebrow,.site-footer{font-size:1rem;line-height:1.45}
+ .recording-list li strong{font-size:1.125rem;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+ .recordings-layout .recording-list li{grid-template-columns:42px minmax(0,1fr) auto;gap:.25rem .7rem}
+ .recording-list .file-meta{display:none}
+ .recording-list .file-art{width:42px;grid-row:1/span 2}
+ .recording-list .file-format{grid-column:2}
+ .recording-list button{grid-column:3;grid-row:1/span 2;min-width:0;padding:.45rem .8rem}
+ .site-footer{flex-wrap:wrap;justify-content:center}
+ audio{max-width:100%;min-width:0}
+}
+@media(max-width:700px){
+ .hero.wrap,.site-header.wrap{--hero-gutter:1rem}
+ .hero .artwork{padding-bottom:0}
+ .artwork .listen{position:relative;left:auto;margin:-.85rem auto 0;max-width:96%;width:fit-content;padding:.85rem;gap:.65rem}
+ .listen .play-mark{flex-shrink:0}
+ .artwork .orbit-wave{bottom:auto;top:43%}
+ .roles{grid-template-columns:minmax(0,1fr)}
+ .recordings-layout .recording-list li{grid-template-columns:minmax(0,1fr) auto}
+ .recording-list .file-art{display:none}
+ .recording-list .file-format{grid-column:1}
+ .recording-list button{grid-column:2}
+ .hero #hero-title,.section-heading h2{overflow-wrap:anywhere}
+}
 </style>
 
 </head>
 <body>
 <header class="site-header wrap">
   <a href="#" aria-label="SGMNT home"><img class="wordmark" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201752%20292%22%3E%3Cg%20fill%3D%22%23482BD3%22%20transform%3D%22translate(-100%20-824)%22%3E%3Cpath%20d%3D%22M100%20839Q100%20818%20120%20827L342%20955Q360%20970%20342%20985L120%201113Q100%201123%20100%201101Z%22%2F%3E%3Cpath%20d%3D%22M597%20881L552%20925C539%20910%20518%20902%20502%20902C489%20902%20482%20907%20482%20916C482%20941%20597%20937%20597%201019C597%201075%20550%201102%20492%201102C453%201102%20423%201090%20394%201064L437%201019C456%201037%20478%201046%20503%201046C519%201046%20528%201040%20528%201030C528%201000%20412%201007%20412%20924C412%20877%20454%20846%20507%20846C544%20846%20574%20858%20597%20881Z%22%2F%3E%3Cpath%20d%3D%22M903%20890L855%20938C839%20919%20818%20908%20794%20908C756%20908%20730%20937%20730%20975C730%201014%20756%201040%20795%201040C817%201040%20836%201029%20847%201010L785%201008V952H923V961C923%201050%20874%201102%20794%201102C716%201102%20659%201048%20659%20975C659%20901%20716%20846%20795%20846C839%20846%20877%20862%20903%20890Z%22%2F%3E%3Cpath%20d%3D%22M993%20850H1043L1124%20969L1205%20850H1256V1098H1187V983L1147%201040H1101L1062%20983V1098H993Z%22%2F%3E%3Cpath%20d%3D%22M1341%20850H1390L1493%20979V850H1563V1098H1510L1411%20973V1098H1341Z%22%2F%3E%3Cpath%20d%3D%22M1633%20850H1852V910H1778V1098H1707V910H1633Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" width="1752" height="292" alt="SGMNT"></a>
-  <nav aria-label="Main navigation"><a class="button" href="#workspace-preview">Try the demo</a></nav>
+  <nav aria-label="Main navigation"><details class="mobile-menu"><summary>Menu</summary><div><a href="#handoff">How it works</a><a href="#recordings">Sample recordings</a><a class="button primary" href="#workspace-preview">Try the demo</a></div></details><a class="button" href="#workspace-preview">Try the demo</a></nav>
 </header>
 <main>
   <section class="hero wrap" aria-labelledby="hero-title">
@@ -535,6 +584,13 @@ for (const button of buttons) {
  rings.forEach(r=>observer.observe(r.host));
  reduce.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
  window.addEventListener('resize',sync);sync();
+})();
+</script><script>
+(()=>{
+ const menu=document.querySelector('.mobile-menu');
+ menu.addEventListener('click',e=>{if(e.target.closest('a')) menu.open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 })();
 </script></body>
 </html>

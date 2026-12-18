@@ -248,6 +248,12 @@ body{background:linear-gradient(115deg,#943bd80c,transparent 46%,#38b2f718) fixe
 .hero-accent{background:linear-gradient(105deg,#943bd8,#482bd3 50%,#1477b5);background-clip:text;-webkit-background-clip:text;color:transparent}
 .formats li,.recording-player{background:linear-gradient(105deg,#ede5ff,#dbf3ff)}
 @media(forced-colors:active){.hero-accent{color:CanvasText}}
+#hero-title{text-align:center;margin-inline:auto}
+@media(prefers-reduced-motion:no-preference){
+  :is(.handoff,.recordings,#workspace-preview,.site-footer)::before,
+  :is(.handoff,.recordings,#workspace-preview,.site-footer)::after,
+  .waveform-motion{translate:-50% calc(var(--parallax,0) * clamp(7px,1.5vw,20px))}
+}
 </style>
 
 </head>
@@ -349,7 +355,7 @@ for (const button of buttons) {
 <script>
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  const scenes = document.querySelectorAll('.hero-copy, .artwork, .section-heading, .radio-art');
+  const scenes = document.querySelectorAll('.hero-copy, .artwork, .section-heading, .radio-art, .handoff, .recordings, #workspace-preview, .site-footer');
   let frame = null;
 
   function update() {
